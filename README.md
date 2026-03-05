@@ -96,12 +96,12 @@ APIの仕様変更に強い設計にするため、型を以下の3層に分離�
 
 - フロントエンド (sekkeishonextjsフォルダで)
 
-  # インストール: npm install
+  インストール: npm install
 
-  # 起動: npm run dev (http://localhost:3000/users/search)
+  起動: npm run dev (http://localhost:3000/users/search)
 
 - バックエンド (sekkeiShoLrvlApiフォルダで)
 
-  # サーバー起動: php artisan serve
+  サーバー起動: php artisan serve
 
 ---
