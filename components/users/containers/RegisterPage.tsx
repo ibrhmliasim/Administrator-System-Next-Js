@@ -1,84 +1,94 @@
 // components\users\containers\RegisterPage.tsx
 
-'use client';
+"use client";
 
-import Link from 'next/link';
+import { useRouter } from "next/navigation";
 
 // コンポーネントインポート
-import { FormFields } from '../ui/FormFields';
-import { BelongFields } from '../ui/BelongsField';
+import { FormFields } from "../ui/FormFields";
+import { BelongFields } from "../ui/BelongsField";
 
 // 定数インポート
-import { PREFECTURES } from '@/utils/constants/prefectures';
+import { PREFECTURES } from "@/utils/constants/prefectures";
 
 // カスタムhookインポート
-import { useUserRegister } from '@/hooks/users/useUserRegister';
+import { useUserRegister } from "@/hooks/users/useUserRegister";
 
 export function RegisterPage() {
-    const {
-        formData,
-        handleInputChange,
-        belongsData,
-        addBelong,
-        removeBelong,
-        handleBelongChange,
-        errors,
-        MAX_BELONGINGS,
-        isSubmitting,
-        handleSubmit
-    } = useUserRegister();
+  const router = useRouter();
+  const handleBack = () => {
+    if (window.history.length > 1) {
+      router.back();
+      return;
+    }
 
-    return (
-        <div className="space-y-8 users register content py-8 max-w-5xl mx-auto">
-            <h2 className="text-2xl font-medium text-gray-700 mb-6 flex items-center gap-2">
-            新規ユーザー登録
-            </h2>
+    router.push("/users/search");
+  };
+  const {
+    formData,
+    handleInputChange,
+    belongsData,
+    addBelong,
+    removeBelong,
+    handleBelongChange,
+    errors,
+    MAX_BELONGINGS,
+    isSubmitting,
+    handleSubmit,
+  } = useUserRegister();
 
-            <hr className="border-gray-500 my-6" />
+  return (
+    <div className="space-y-8 users register content mx-auto py-8 max-w-5xl">
+      <h2 className="flex text-2xl font-medium text-gray-700 mx-4 mb-6 items-center gap-2">
+        新規ユーザー登録
+      </h2>
 
-            <div className="bg-white p-4 rounded-xl shadow-md border border-gray-200">
-                <form onSubmit={handleSubmit}>
-                    <FormFields
-                        mode="register"
-                        formData={formData}
-                        errors={errors}
-                        onChange={handleInputChange}
-                        prefectures={PREFECTURES}
-                    />
+      <hr className="border-gray-400 mx-4 my-6" />
 
-                    <BelongFields
-                        belongsData={belongsData}
-                        errors={errors}
-                        isSubmitting={isSubmitting}
-                        maxBelongings={MAX_BELONGINGS}
-                        onAdd={addBelong}
-                        onRemove={removeBelong}
-                        onChange={handleBelongChange}
-                    />
+      <div className="bg-white mx-4 p-4 rounded-xl shadow-md border border-gray-200">
+        <form onSubmit={handleSubmit}>
+          <FormFields
+            mode="register"
+            formData={formData}
+            errors={errors}
+            onChange={handleInputChange}
+            prefectures={PREFECTURES}
+          />
 
-                    <hr className="border-gray-500 my-10" />
+          <BelongFields
+            belongsData={belongsData}
+            errors={errors}
+            isSubmitting={isSubmitting}
+            maxBelongings={MAX_BELONGINGS}
+            onAdd={addBelong}
+            onRemove={removeBelong}
+            onChange={handleBelongChange}
+          />
 
-                    {/* 送信ボタン */}
-                    <div className="flex items-center justify-between mt-8 relative">
-                        <Link
-                            href="/users/search"
-                            className="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-lg font-medium shadow-md transition"
-                        >
-                        戻る
-                        </Link>
+          <hr className="border-gray-400 my-10" />
 
-                        <div className="sm:absolute sm:left-1/2 sm:-translate-x-1/2">
-                        <button
-                            type="submit"
-                            disabled={isSubmitting}
-                            className="bg-blue-600 hover:bg-blue-700 text-white px-10 py-2 rounded-lg font-medium shadow-lg cursor-pointer transition disabled:opacity-50 disabled:cursor-not-allowed"
-                        >
-                            {isSubmitting ? '登録中' : '登録'}
-                        </button>
-                        </div>
-                    </div>
-                </form>
+          {/* 送信ボタン */}
+          <div className="flex items-center justify-between mt-8 relative">
+            <button
+              type="button"
+              onClick={handleBack}
+              className="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 cursor-pointer rounded-lg font-medium shadow-md transition"
+            >
+              戻る
+            </button>
+
+            <div className="sm:absolute sm:left-1/2 sm:-translate-x-1/2">
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="bg-blue-600 hover:bg-blue-700 text-white px-10 py-2 rounded-lg font-medium shadow-lg cursor-pointer transition disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {isSubmitting ? "登録中" : "登録"}
+              </button>
             </div>
-        </div>
-    );
+          </div>
+        </form>
+      </div>
+    </div>
+  );
 }
