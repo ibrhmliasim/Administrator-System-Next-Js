@@ -2,7 +2,7 @@
 
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 
 // コンポーネントインポート
 import { FormFields } from "../ui/FormFields";
@@ -16,10 +16,13 @@ import { useUserEdit } from "@/hooks/users/useUserEdit";
 
 export function EditPage({ userId }: EditPageProps) {
   const router = useRouter();
+  const searchParams = useSearchParams();
 
   const handleBack = () => {
-    if (window.history.length > 1) {
-      router.back();
+    const returnTo = searchParams.get("returnTo");
+
+    if (returnTo?.startsWith("/users/search")) {
+      router.push(returnTo);
       return;
     }
 
@@ -66,7 +69,7 @@ export function EditPage({ userId }: EditPageProps) {
   return (
     <div className="space-y-8 users register content mx-auto py-8 max-w-5xl">
       <h2 className="flex text-2xl font-medium text-gray-700 mx-4 mb-6 items-center gap-2">
-        ユーザー編集
+        ユーザー編集: {formData.login_id}
       </h2>
 
       <hr className="border-gray-400 mx-4 my-6" />

@@ -2,7 +2,7 @@
 
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 
 // コンポーネントインポート
 import { FormFields } from "../ui/FormFields";
@@ -16,9 +16,13 @@ import { useUserRegister } from "@/hooks/users/useUserRegister";
 
 export function RegisterPage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+
   const handleBack = () => {
-    if (window.history.length > 1) {
-      router.back();
+    const returnTo = searchParams.get("returnTo");
+
+    if (returnTo?.startsWith("/users/search")) {
+      router.push(returnTo);
       return;
     }
 

@@ -144,6 +144,7 @@ export function useUserSearch() {
 
   return {
     searchParams: searchValues,
+    queryString: searchParams.toString(),
     users,
     meta,
     loading,

@@ -75,7 +75,7 @@ export function TablePanel({
                   >
                     <td className="p-4 text-center font-mono">
                       <a
-                        href={`/users/${user.user_id}/edit`}
+                        href={`/users/${user.user_id}/edit?returnTo=${encodeURIComponent(`/users/search?${queryString}`)}`}
                         className="text-blue-600 hover:text-blue-800 underline font-medium"
                       >
                         {user.login_id || "---"}

@@ -20,6 +20,7 @@ export function SearchPage() {
     page,
     limit,
     searchParams,
+    queryString,
     handleSearch,
     handlePageChange,
     handleLimitChange,
@@ -30,7 +31,7 @@ export function SearchPage() {
       <div className="flex items-center justify-between mx-6 my-0 mb-6">
         <h2 className="text-2xl font-medium">ユーザー検索</h2>
         <a
-          href="/users/register"
+          href={`/users/register?returnTo=${encodeURIComponent(`/users/search?${queryString}`)}`}
           className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium"
         >
           新規登録
@@ -61,6 +62,7 @@ export function SearchPage() {
 
       <TablePanel
         users={users}
+        queryString={queryString}
         pagination={{
           current_page: meta?.current_page ?? page,
           last_page: meta?.last_page ?? 1,
